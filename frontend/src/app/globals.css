@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --red: #f85149;
+  --accent: #58a6ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+/* 自定義滾動條 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.stock-tag {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-semibold
+         bg-blue-900/40 text-blue-300 border border-blue-800/50 cursor-pointer
+         hover:bg-blue-800/60 transition-colors;
+}
+
+.change-up   { color: var(--green); }
+.change-down { color: var(--red); }
+.change-flat { color: var(--muted); }

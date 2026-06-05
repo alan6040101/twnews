@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stock-news-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: KEYWORDS
+        value: "台積電,輝達,AI,半導體,聯發科,鴻海,記憶體,電動車"
+      - key: DB_PATH
+        value: "/opt/render/project/src/stock_news.db"
